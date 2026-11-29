@@ -22,7 +22,7 @@ Descarga y descomprime `train.csv` de [Titanic en Kaggle](https://www.kaggle.com
 
 El script guarda **`titanic_exploracion.png`** en la raíz del proyecto e imprime las métricas en la terminal.
 
-**En VS Code**, abre la carpeta del proyecto y pulsa **Ctrl + Shift + P → Python: Seleccionar intérprete**. Selecciona `.venv\Scripts\python.exe`. Si Pylance subraya los imports en amarillo, comprueba que el intérprete seleccionado sea ese mismo y que la instalación de dependencias haya terminado correctamente.
+Si prefieres usar el editor, consulta [Trabajar con Visual Studio Code](#trabajar-con-visual-studio-code).
 
 ### Cómo leer el resultado
 
@@ -31,6 +31,53 @@ El script guarda **`titanic_exploracion.png`** en la raíz del proyecto e imprim
 - **Supervivencia por clase.** Cada barra muestra qué porcentaje de los pasajeros de esa clase sobrevivió. El eje vertical va del 0 al 100 %.
 - **Edad según supervivencia.** Las dos distribuciones usan los mismos intervalos de edad. Cada grupo suma el 100 % entre los pasajeros con edad registrada, lo que permite comparar su distribución aunque los tamaños de los grupos sean distintos.
 - **Métricas en la terminal.** Compara la exactitud de la regresión logística con la de predecir siempre la clase mayoritaria. Ambas se calculan sobre el mismo conjunto de validación.
+
+## Trabajar con Visual Studio Code
+
+1. En **Archivo → Abrir carpeta**, selecciona la carpeta `kaggle-python-practicas`, donde están el README y los scripts. Si aún no tienes una copia local, clona el repositorio con el comando del inicio rápido.
+2. En **Extensiones** (`Ctrl+Shift+X`), instala **Python** y **Pylance**, ambas de Microsoft.
+3. Abre **Terminal → Nueva terminal**. Desde la raíz del proyecto, crea `.venv` si todavía no existe e instala las dependencias.
+
+   **Windows (PowerShell o CMD)**
+
+   ~~~powershell
+   python -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   ~~~
+
+   **macOS y Linux**
+
+   ~~~bash
+   python3 -m venv .venv
+   ./.venv/bin/python -m pip install -r requirements.txt
+   ~~~
+
+4. Pulsa **Ctrl+Shift+P** en Windows/Linux o **Cmd+Shift+P** en macOS. Ejecuta **Python: Seleccionar intérprete** y elige el de `.venv`. Si no aparece, usa **Introducir ruta del intérprete** y selecciona `.venv\Scripts\python.exe` en Windows o `.venv/bin/python` en macOS/Linux.
+5. Descarga los CSV y colócalos en las rutas de la tabla de prácticas. Ejecuta los scripts desde la terminal integrada y pasa la ruta al CSV como argumento. Por ejemplo, para Titanic:
+
+   **Windows**
+
+   ~~~powershell
+   .\.venv\Scripts\python.exe .\02_titanic.py .\datos\titanic\train.csv
+   ~~~
+
+   **macOS y Linux**
+
+   ~~~bash
+   ./.venv/bin/python 02_titanic.py datos/titanic/train.csv
+   ~~~
+
+   Verás las métricas en la terminal. Puedes abrir `titanic_exploracion.png` desde el Explorador de VS Code. Los comandos usan el ejecutable de `.venv` directamente, así que puedes ejecutarlos aunque PowerShell bloquee la activación del entorno.
+
+### Si Pylance subraya los imports en amarillo
+
+Comprueba que VS Code tiene seleccionado el intérprete de `.venv`. En la terminal, verifica las dependencias con ese mismo Python:
+
+~~~powershell
+.\.venv\Scripts\python.exe -c "import matplotlib.pyplot, pandas, seaborn, sklearn; print('Dependencias OK')"
+~~~
+
+En macOS/Linux, sustituye `.\.venv\Scripts\python.exe` por `./.venv/bin/python`. Si falta un módulo, vuelve a ejecutar el comando de instalación del paso 3. Si aparece **Dependencias OK** y el aviso persiste, ejecuta **Developer: Reload Window** desde la paleta de comandos.
 
 ## Preparación para las demás prácticas
 
