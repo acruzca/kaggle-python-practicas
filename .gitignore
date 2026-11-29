@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+/datos/
+/iris_petalo.png
+/titanic_exploracion.png
+/vino_alcohol_calidad.png
