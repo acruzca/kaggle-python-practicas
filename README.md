@@ -26,6 +26,8 @@ El script guarda **`titanic_exploracion.png`** en la raíz del proyecto e imprim
 
 ### Cómo leer el resultado
 
+![Gráfico de Titanic con el porcentaje de supervivencia por clase y la distribución de edades según si el pasajero sobrevivió](./titanic_exploracion.png)
+
 - **Supervivencia por clase.** Cada barra muestra qué porcentaje de los pasajeros de esa clase sobrevivió. El eje vertical va del 0 al 100 %.
 - **Edad según supervivencia.** Las dos distribuciones usan los mismos intervalos de edad. Cada grupo suma el 100 % entre los pasajeros con edad registrada, lo que permite comparar su distribución aunque los tamaños de los grupos sean distintos.
 - **Métricas en la terminal.** Compara la exactitud de la regresión logística con la de predecir siempre la clase mayoritaria. Ambas se calculan sobre el mismo conjunto de validación.
