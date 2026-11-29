@@ -2,7 +2,7 @@
 
 Cinco ejercicios de iniciación al análisis de datos y al aprendizaje automático con pandas, Matplotlib, Seaborn y scikit-learn. Puedes empezar por Titanic si ya has practicado con pandas.
 
-## Taller para Garage
+## Taller práctico
 
 - [Titanic en 30 minutos](docs/taller-titanic.md) incluye interpretación de métricas y un reto para mejorar el modelo.
 - [Procedencia de los datos](docs/datos.md) recoge los CSV incluidos y sus fuentes.
