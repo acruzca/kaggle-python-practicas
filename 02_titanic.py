@@ -3,6 +3,8 @@ import argparse
 
 import matplotlib.pyplot as plt
 import pandas as pd
+import seaborn as sns
+from matplotlib.ticker import PercentFormatter
 from sklearn.compose import ColumnTransformer
 from sklearn.dummy import DummyClassifier
 from sklearn.impute import SimpleImputer
@@ -18,13 +20,33 @@ def main():
     parser.add_argument("csv", help="Ruta al train.csv de Titanic")
     datos = pd.read_csv(parser.parse_args().csv)
 
-    fig, (por_clase, edades) = plt.subplots(1, 2, figsize=(9, 4))
-    datos.groupby("Pclass")["Survived"].mean().plot.bar(ax=por_clase)
-    por_clase.set(xlabel="Clase", ylabel="Proporción de supervivientes", ylim=(0, 1))
-    edades.hist(datos["Age"].dropna(), bins=20)
-    edades.set(xlabel="Edad (años)", ylabel="Pasajeros")
+    sns.set_theme(style="whitegrid")
+    fig, (por_clase, edades) = plt.subplots(1, 2, figsize=(11, 4))
+
+    tasas = datos.groupby("Pclass", as_index=False)["Survived"].mean()
+    tasas["Porcentaje"] = tasas["Survived"] * 100
+    sns.barplot(data=tasas, x="Pclass", y="Porcentaje", errorbar=None, ax=por_clase)
+    por_clase.set(title="Supervivencia por clase", xlabel="Clase",
+                  ylabel="Pasajeros que sobrevivieron", ylim=(0, 100))
+    por_clase.yaxis.set_major_formatter(PercentFormatter(xmax=100))
+
+    # Cada grupo suma el 100 % entre los pasajeros con edad registrada.
+    edades_validas = datos.dropna(subset=["Age", "Survived"]).copy()
+    edades_validas["Resultado"] = edades_validas["Survived"].map(
+        {0: "No sobrevivió", 1: "Sobrevivió"}
+    )
+    sns.histplot(
+        data=edades_validas, x="Age", hue="Resultado", bins=20,
+        stat="percent", common_bins=True, common_norm=False,
+        element="step", fill=False, ax=edades,
+    )
+    edades.set(title="Edad según supervivencia", xlabel="Edad (años)",
+               ylabel="Pasajeros dentro de cada grupo")
+    edades.yaxis.set_major_formatter(PercentFormatter(xmax=100))
+
     fig.tight_layout()
     fig.savefig("titanic_exploracion.png", bbox_inches="tight")
+    plt.close(fig)
 
     x = datos[["Age", "Sex", "Pclass"]]
     y = datos["Survived"]
