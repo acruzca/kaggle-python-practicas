@@ -1,6 +1,6 @@
 # Prácticas de Python con datasets de Kaggle
 
-Cinco ejercicios de iniciación al análisis de datos y al aprendizaje automático con pandas, Matplotlib y scikit-learn. Puedes empezar por Titanic si ya has practicado con pandas.
+Cinco ejercicios de iniciación al análisis de datos y al aprendizaje automático con pandas, Matplotlib, Seaborn y scikit-learn. Puedes empezar por Titanic si ya has practicado con pandas.
 
 ## Preparación
 
@@ -21,8 +21,8 @@ Descarga y descomprime los CSV desde Kaggle. Guarda cada fichero en la ruta del 
 | Práctica | Dataset | CSV local | Resultado |
 | --- | --- | --- | --- |
 | Iris | [Iris Species](https://www.kaggle.com/datasets/uciml/iris) | `datos/iris/Iris.csv` | Clasificación KNN y gráfico de pétalos |
-| Titanic | [Titanic](https://www.kaggle.com/competitions/titanic/data) | `datos/titanic/train.csv` | Supervivencia, gráficos y comparación con la clase mayoritaria |
-| Vino tinto | [Red Wine Quality](https://www.kaggle.com/datasets/uciml/red-wine-quality-cortez-et-al-2009) | `datos/vino/winequality-red.csv` | Estadísticas por calidad, correlaciones y gráficos |
+| Titanic | [Titanic](https://www.kaggle.com/competitions/titanic/data) | `datos/titanic/train.csv` | Supervivencia por clase, distribución de edades por desenlace y comparación con la clase mayoritaria |
+| Vino tinto | [Red Wine Quality](https://www.kaggle.com/datasets/uciml/red-wine-quality-cortez-et-al-2009) | `datos/vino/winequality-red.csv` | Estadísticas, correlaciones y distribución del alcohol por calidad con recuentos |
 | Viviendas | [House Prices](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data) | `datos/casas/train.csv` | Regresión y error absoluto medio en dólares |
 | Reseñas | [IMDB Movie Reviews](https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews) | `datos/imdb/IMDB Dataset.csv` | Análisis de sentimientos sobre hasta 5.000 reseñas |
 
