@@ -2,6 +2,12 @@
 
 Cinco ejercicios de iniciación al análisis de datos y al aprendizaje automático con pandas, Matplotlib, Seaborn y scikit-learn. Puedes empezar por Titanic si ya has practicado con pandas.
 
+## Taller para Garage
+
+- [Titanic en 30 minutos](docs/taller-titanic.md) incluye interpretación de métricas y un reto para mejorar el modelo.
+- [Procedencia de los datos](docs/datos.md) recoge los CSV incluidos y sus fuentes.
+- [Clasificación de solicitudes de soporte](docs/soporte.md) aplica el método a un caso de trabajo con datos sintéticos.
+
 ## Inicio rápido con Titanic en Windows
 
 Necesitas Python 3.10 o posterior y Git. Abre CMD en la carpeta donde quieras guardar el proyecto y ejecuta estos comandos.
@@ -11,10 +17,9 @@ git clone https://github.com/acruzca/kaggle-python-practicas.git
 cd kaggle-python-practicas
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-mkdir datos\titanic
 ```
 
-Descarga y descomprime `train.csv` de [Titanic en Kaggle](https://www.kaggle.com/competitions/titanic/data). Guárdalo como `datos\titanic\train.csv` dentro del proyecto. Después ejecuta:
+El CSV de Titanic está en `datos\titanic\train.csv`. Desde la raíz del proyecto, ejecuta:
 
 ```cmd
 .\.venv\Scripts\python.exe .\02_titanic.py .\datos\titanic\train.csv
@@ -53,7 +58,7 @@ Si prefieres usar el editor, consulta [Trabajar con Visual Studio Code](#trabaja
    ~~~
 
 4. Pulsa **Ctrl+Shift+P** en Windows/Linux o **Cmd+Shift+P** en macOS. Ejecuta **Python: Seleccionar intérprete** y elige el de `.venv`. Si no aparece, usa **Introducir ruta del intérprete** y selecciona `.venv\Scripts\python.exe` en Windows o `.venv/bin/python` en macOS/Linux.
-5. Descarga los CSV y colócalos en las rutas de la tabla de prácticas. Ejecuta los scripts desde la terminal integrada y pasa la ruta al CSV como argumento. Por ejemplo, para Titanic:
+5. Los CSV incluidos están en las rutas de la tabla de prácticas. Ejecuta los scripts desde la terminal integrada y pasa la ruta al CSV como argumento. Por ejemplo, para Titanic:
 
    **Windows**
 
@@ -93,7 +98,7 @@ Activa el entorno con `.venv\Scripts\Activate.ps1` en PowerShell o `source .venv
 python -m pip install -r requirements.txt
 ```
 
-Descarga y descomprime los CSV desde Kaggle. Guarda cada fichero en la ruta del ejemplo. Titanic y House Prices tienen sendos `train.csv`, así que usa subcarpetas distintas.
+Los CSV incluidos se encuentran en las rutas de la tabla. Si trabajas con una copia que solo contiene el código, descarga y descomprime cada CSV desde su enlace de origen. Titanic y House Prices tienen sendos `train.csv`, así que usa subcarpetas distintas.
 
 | Práctica | Dataset | CSV local | Resultado |
 | --- | --- | --- | --- |
@@ -117,4 +122,10 @@ python 05_imdb.py "datos/imdb/IMDB Dataset.csv"
 
 Los ejercicios imprimen resultados en la terminal y, cuando corresponde, guardan los gráficos PNG en el directorio de ejecución. Los modelos usan el 80 % de los datos para entrenar y el 20 % para validar. La evaluación de House Prices usa el MAE en dólares para facilitar la interpretación en esta práctica local.
 
-Los datos se descargan por separado desde Kaggle.
+## Comprobación automática
+
+[GitHub Actions](https://github.com/acruzca/kaggle-python-practicas/actions/workflows/practicas.yml) ejecuta los cinco scripts con CSV sintéticos y verifica las salidas de terminal y los tres PNG. Para repetir la comprobación localmente con el entorno virtual activo:
+
+~~~bash
+python -m unittest discover -s tests -v
+~~~
